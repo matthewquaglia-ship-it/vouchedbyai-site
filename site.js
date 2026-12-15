@@ -2,7 +2,7 @@
   // ===== Settings to fill in before launch =====
   // FORM_ENDPOINT: your Formspree form URL, e.g. https://formspree.io/f/abcdwxyz
   // AUDIT_CHECKOUT: your Stripe Payment Link for the Snapshot Audit
-  const FORM_ENDPOINT = '';
+  const FORM_ENDPOINT = 'https://formspree.io/f/xpprrldy';
   const AUDIT_CHECKOUT = 'https://buy.stripe.com/test_7sY00ldx21CPgiG0Ay4Ja02'; // TEST MODE link: swap for the live link before launch
   // =============================================
 
