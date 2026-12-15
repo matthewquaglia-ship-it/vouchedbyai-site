@@ -195,3 +195,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .plan .btn + .btn{margin-top:10px}
 footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* legal pages */
+.legal .wrap{max-width:760px}
+.legal h1{font-size:clamp(34px,4.4vw,48px)}
+.legal h2{font-size:22px;margin-top:1.8em;letter-spacing:-.01em}
+.legal p,.legal li{color:var(--soft);font-size:16px}
+.legal ul{padding-left:1.2em;margin:0 0 1em}
+.legal a{color:var(--blue)}
