@@ -1,0 +1,52 @@
+name: Refresh prices
+
+# Rewrites the price text and Buy links from the server's price list.
+# Runs hourly, when the server asks (after a price change or sale switch),
+# when prices.json is edited, or by hand from the Actions tab.
+on:
+  schedule:
+    - cron: "7 * * * *"
+  repository_dispatch:
+    types: [prices-changed]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [prices.json, tools/apply_prices.py]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the price list from the server
+        if: ${{ vars.PRICES_URL != '' }}
+        env:
+          PRICES_URL: ${{ vars.PRICES_URL }}
+        run: |
+          curl -fsSL --max-time 30 "$PRICES_URL" -o prices.new.json
+          python3 -c "import json; d=json.load(open('prices.new.json')); assert d['tiers']['snapshot']['checkout_url']"
+          python3 - <<'PY'
+          import json
+          new = json.load(open('prices.new.json'))
+          old = json.load(open('prices.json'))
+          new.pop('generated_at', None); old.pop('generated_at', None)
+          if new != old:
+              json.dump(json.load(open('prices.new.json')), open('prices.json', 'w'), indent=2)
+          PY
+          rm prices.new.json
+      - name: Write prices into the pages
+        run: python3 tools/apply_prices.py
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then echo "No price changes."; exit 0; fi
+          git config user.name "vbai-prices-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Refresh prices from the server"
+          git push

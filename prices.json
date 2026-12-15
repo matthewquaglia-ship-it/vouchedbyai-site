@@ -1,0 +1,80 @@
+{
+  "currency": "AUD",
+  "gst": "No GST is charged.",
+  "sale": {
+    "on": false,
+    "percent": 30,
+    "label": "Sale",
+    "ends": null
+  },
+  "upgrade_credit_cents": 75000,
+  "upgrade_credit": "A$750",
+  "tiers": {
+    "snapshot": {
+      "tier": "snapshot",
+      "name": "Snapshot Audit",
+      "kind": "one_off",
+      "on_sale": false,
+      "price_cents": 75000,
+      "price": "A$750",
+      "today_regular_cents": 75000,
+      "today_regular": "A$750",
+      "today_cents": 75000,
+      "today": "A$750",
+      "save_cents": 0,
+      "save": "A$0",
+      "checkout_url": "https://buy.stripe.com/test_7sY00ldx21CPgiG0Ay4Ja02"
+    },
+    "full": {
+      "tier": "full",
+      "name": "Full Audit",
+      "kind": "one_off",
+      "on_sale": false,
+      "price_cents": 225000,
+      "price": "A$2,250",
+      "today_regular_cents": 225000,
+      "today_regular": "A$2,250",
+      "today_cents": 225000,
+      "today": "A$2,250",
+      "save_cents": 0,
+      "save": "A$0",
+      "checkout_url": "https://buy.stripe.com/test_bJefZjdx26X9eay9744Ja03"
+    },
+    "track": {
+      "tier": "track",
+      "name": "Track",
+      "kind": "plan",
+      "on_sale": false,
+      "price_cents": 45000,
+      "price": "A$450",
+      "today_regular_cents": 135000,
+      "today_regular": "A$1,350",
+      "today_cents": 135000,
+      "today": "A$1,350",
+      "save_cents": 0,
+      "save": "A$0",
+      "checkout_url": "https://buy.stripe.com/test_4gM5kF2SogxJgiGab84Ja04",
+      "months_up_front": 3,
+      "monthly_cents": 45000,
+      "monthly": "A$450"
+    },
+    "guide": {
+      "tier": "guide",
+      "name": "Guide",
+      "kind": "plan",
+      "on_sale": false,
+      "price_cents": 75000,
+      "price": "A$750",
+      "today_regular_cents": 225000,
+      "today_regular": "A$2,250",
+      "today_cents": 225000,
+      "today": "A$2,250",
+      "save_cents": 0,
+      "save": "A$0",
+      "checkout_url": "https://buy.stripe.com/test_28EdRb9gM4P17Ma5US4Ja05",
+      "months_up_front": 3,
+      "monthly_cents": 75000,
+      "monthly": "A$750"
+    }
+  }
+}

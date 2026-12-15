@@ -202,3 +202,11 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .legal p,.legal li{color:var(--soft);font-size:16px}
 .legal ul{padding-left:1.2em;margin:0 0 1em}
 .legal a{color:var(--blue)}
+/* Sale mode: filled in from the server's price list by tools/apply_prices.py */
+.salebar{background:var(--teal);color:var(--ink0);text-align:center;font-size:15px;padding:9px 16px}
+.salebar p{margin:0 auto;max-width:none}
+.salebar a{color:var(--ink0);font-weight:700}
+.price del{display:block;width:fit-content;font-size:.5em;font-weight:600;color:var(--soft);text-decoration-thickness:2px;margin-bottom:6px;letter-spacing:0}
+.price small{white-space:nowrap}
+.plan.hot .price del{color:#c5d3e3}
+.price .save{display:block;width:fit-content;margin-top:10px;font-size:13px;font-weight:700;line-height:1.3;letter-spacing:0;color:var(--ink0);background:var(--teal);border-radius:999px;padding:4px 10px}
